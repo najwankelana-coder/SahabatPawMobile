@@ -1,5 +1,5 @@
 async function scan() {
-    const Camera = window.Capacitor?.Plugin?.Camera;
+    const Camera = window.Capacitor?.Plugins?.Camera;
 
     if (!Camera) {
         alert("silahkan gunakan aplikasi Android");
@@ -18,7 +18,7 @@ async function scan() {
 
         const gambar = await Camera.takePhoto({
             quality: 90,
-            SaveToGallery: true
+            saveToGallery: true
         });
         const foto = document.getElementById("foto");
 
