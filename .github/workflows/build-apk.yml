@@ -27,10 +27,10 @@ jobs:
 
       - name: Add Camera Permissions
         run: |
-          FILE=android/app/src/main/androidManifest.xml
-          sed -i '/<Vmanifest>/i\ <uses-permission android:name="android.permission.CAMERA" />' "$FILE"
-          sed -i '/<Vmanifest>/i\ <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="28" />' $"FILE"
-          sed -i '/<Vmanifest>/i\ <uses-permission android.name="android.permission.WRITE_EXTERNAL_STORAGE" android.maxSdkVersion="28" />' $"FILE"
+          FILE=android/app/src/main/AndroidManifest.xml
+          sed -i '/<\/manifest>/i\    <uses-permission android:name="android.permission.CAMERA" />' "$FILE"
+          sed -i '/<\/manifest>/i\    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="28" />' "$FILE"
+          sed -i '/<\/manifest>/i\    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />' "$FILE"
 
       - run: |
           cd android
