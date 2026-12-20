@@ -25,6 +25,13 @@ jobs:
 
       - run: npx cap sync android
 
+      - name: Add Camera Permissions
+        run: |
+          FILE=android/app/src/main/androidManifest.xml
+          sed -i '/<Vmanifest>/i\ <uses-permission android:name="android.permission.CAMERA" />' "$FILE"
+          sed -i '/<Vmanifest>/i\ <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="28" />' $"FILE"
+          sed -i '/<Vmanifest>/i\ <uses-permission android.name="android.permission.WRITE_EXTERNAL_STORAGE" android.maxSdkVersion="28" />' $"FILE"
+
       - run: |
           cd android
           chmod +x gradlew
